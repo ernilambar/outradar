@@ -2,8 +2,8 @@
 Contributors: nilambar
 Tags: http, logging, requests, monitoring, debug
 Requires at least: 6.9
-Tested up to: 7.0
-Stable tag: 1.0.1
+Tested up to: 7.2
+Stable tag: 1.0.2
 Requires PHP: 7.4
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -38,6 +38,9 @@ OutRadar hooks into WordPress's HTTP layer and records every outbound request â€
 2. Settings
 
 == Changelog ==
+
+= 1.0.2 - 06 Dec 2026 =
+* Tested up to WordPress 7.2
 
 = 1.0.1 - 07 Jul 2026 =
 * Fixed special characters on export

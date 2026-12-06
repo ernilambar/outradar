@@ -3,7 +3,7 @@
  * Plugin Name: OutRadar
  * Plugin URI: https://github.com/ernilambar/outradar
  * Description: Log outbound HTTP requests.
- * Version: 1.0.1
+ * Version: 1.0.2
  * Author: Nilambar Sharma
  * Author URI: https://nilambar.net/
  * License: GPL-2.0-or-later
@@ -28,7 +28,7 @@ if ( defined( 'OUTRADAR_LOADED' ) ) {
 }
 define( 'OUTRADAR_LOADED', true );
 
-define( 'OUTRADAR_VERSION', '1.0.1' );
+define( 'OUTRADAR_VERSION', '1.0.2' );
 define( 'OUTRADAR_DIR', plugin_dir_path( __FILE__ ) );
 define( 'OUTRADAR_URL', plugin_dir_url( __FILE__ ) );
 define( 'OUTRADAR_BASE_FILENAME', plugin_basename( __FILE__ ) );
