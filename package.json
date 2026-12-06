@@ -25,10 +25,7 @@
 		"format": "prettier . --write --log-level warn",
 		"ready": "pnpm run build && pnpm run vendor",
 		"vendor": "composer install --no-dev --no-scripts -o",
-		"version": "easy-replace-in-files",
-		"wpassets": "wp-deployer --assets",
-		"prewpdeploy": "pnpm run deploy",
-		"wpdeploy": "wp-deployer"
+		"version": "easy-replace-in-files"
 	},
 	"browserslist": "> 1%, last 2 versions, not dead",
 	"prettier": "@wordpress/prettier-config",
@@ -41,17 +38,10 @@
 		"postcss-preset-env": "^11.6.3",
 		"prettier": "npm:wp-prettier@3.9.6",
 		"rimraf": "^6.1.4",
-		"vite": "^8.4.0",
-		"wp-deployer": "^2.1.0"
+		"vite": "^8.4.0"
 	},
 	"packageManager": "pnpm@12.4.1",
 	"engines": {
 		"pnpm": ">=12"
-	},
-	"wpDeployer": {
-		"repoType": "plugin",
-		"username": "nilambar",
-		"buildDir": "deploy/outradar",
-		"deployAssets": false
 	}
 }
