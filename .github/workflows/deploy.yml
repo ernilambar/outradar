@@ -14,7 +14,7 @@ jobs:
     name: Deploy
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -57,16 +57,8 @@ jobs:
         run: find . -name '.DS_Store' -not -path './node_modules/*' -delete
 
       - name: Deploy to WordPress.org
-        id: deploy
         uses: 10up/action-wordpress-plugin-deploy@stable
-        with:
-          generate-zip: true
         env:
           BUILD_DIR: deploy/outradar
           SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
           SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
-
-      - name: Attach ZIP to GitHub release
-        uses: softprops/action-gh-release@v2
-        with:
-          files: ${{ steps.deploy.outputs.zip-path }}

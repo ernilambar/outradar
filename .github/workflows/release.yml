@@ -1,0 +1,99 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Create GitHub release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer:v2
+          coverage: none
+
+      - name: Install JS dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Verify tag matches plugin version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version="${TAG#v}"
+          package_version="$(node -p "JSON.parse(require('fs').readFileSync('package.json', 'utf8')).version")"
+          stable_tag="$(sed -n 's/^Stable tag:[[:space:]]*//p' readme.txt | head -n 1)"
+          if [ "$version" != "$package_version" ] || [ "$version" != "$stable_tag" ]; then
+            echo "::error::Tag $TAG does not match package.json ($package_version) or readme.txt Stable tag ($stable_tag)."
+            exit 1
+          fi
+
+      - name: Build production package
+        run: pnpm run deploy
+
+      - name: Build release body
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+
+          notes="$(
+            awk -v version="$version" '
+              /^== Changelog ==[[:space:]]*$/ { in_changelog = 1; next }
+              in_changelog && /^== / { exit }
+              in_changelog && /^= / {
+                heading = $0
+                sub(/^= /, "", heading)
+                sub(/[[:space:]]*=$/, "", heading)
+                split(heading, fields, /[[:space:]]+/)
+                found = (fields[1] == version)
+                next
+              }
+              in_changelog && found { print }
+            ' readme.txt
+          )"
+
+          while [ -n "$notes" ] && [ -z "${notes%%$'\n'*}" ]; do
+            notes="${notes#*$'\n'}"
+          done
+
+          [ -n "$notes" ] || { echo "no notes for $version" >&2; exit 1; }
+
+          # Latest published release; skips drafts/prereleases, wrong for backports.
+          previous="$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name 2>/dev/null || true)"
+
+          {
+            printf '%s\n' "$notes"
+            if [ -n "$previous" ] && [ "$previous" != "$GITHUB_REF_NAME" ]; then
+              printf '\n**Full Changelog**: %s/%s/compare/%s...%s\n' \
+                "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$previous" "$GITHUB_REF_NAME"
+            fi
+          } > "$RUNNER_TEMP/release-notes.md"
+
+      - name: Create GitHub release
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2
+        with:
+          body_path: ${{ runner.temp }}/release-notes.md
+          files: deploy/outradar.zip
