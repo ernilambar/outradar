@@ -18,6 +18,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
@@ -54,8 +56,6 @@ jobs:
         run: pnpm run deploy
 
       - name: Build release body
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           version="${GITHUB_REF_NAME#v}"
 
@@ -81,8 +81,8 @@ jobs:
 
           [ -n "$notes" ] || { echo "no notes for $version" >&2; exit 1; }
 
-          # Latest published release; skips drafts/prereleases, wrong for backports.
-          previous="$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name 2>/dev/null || true)"
+          # Nearest tag reachable before this one.
+          previous="$(git describe --tags --abbrev=0 "${GITHUB_REF_NAME}^" 2>/dev/null)" || previous=""
 
           {
             printf '%s\n' "$notes"
