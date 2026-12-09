@@ -1,12 +1,7 @@
 name: Update WordPress.org assets
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - 'readme.txt'
-      - '.wordpress-org/**'
+  workflow_dispatch:
 
 concurrency:
   group: wp-org-assets
@@ -15,30 +10,18 @@ concurrency:
 jobs:
   update:
     name: Update readme and assets
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-
-      # The tagged release commit is published by deploy.yml. Pushing its readme
-      # to trunk first would advertise a Stable tag that does not exist in SVN yet.
-      - name: Detect release commit
-        id: release
-        run: |
-          if [ -n "$(git tag --points-at HEAD)" ]; then
-            echo "release=true" >> "$GITHUB_OUTPUT"
-          fi
 
       - name: Remove macOS metadata
-        if: steps.release.outputs.release != 'true'
         run: find .wordpress-org -name '.DS_Store' -delete
 
       # Only readme.txt and .wordpress-org are safe to update outside a release;
       # build/ and vendor/ are gitignored and must not be touched.
       - name: Update WordPress.org readme and assets
-        if: steps.release.outputs.release != 'true'
         uses: 10up/action-wordpress-plugin-asset-update@stable
         env:
           IGNORE_OTHER_FILES: true
