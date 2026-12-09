@@ -7,14 +7,20 @@ concurrency:
   group: wp-org-assets
   cancel-in-progress: false
 
+permissions:
+  contents: read
+
 jobs:
   update:
     name: Update readme and assets
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Remove macOS metadata
         run: find .wordpress-org -name '.DS_Store' -delete
@@ -22,7 +28,7 @@ jobs:
       # Only readme.txt and .wordpress-org are safe to update outside a release;
       # build/ and vendor/ are gitignored and must not be touched.
       - name: Update WordPress.org readme and assets
-        uses: 10up/action-wordpress-plugin-asset-update@stable
+        uses: 10up/action-wordpress-plugin-asset-update@2480306f6f693672726d08b5917ea114cb2825f7 # 2.2.0
         env:
           IGNORE_OTHER_FILES: true
           SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
