@@ -31,6 +31,18 @@ pnpm run ready          # Build assets + install production vendor
 - **Database**: Use `$wpdb` with `$wpdb->prepare()` for all queries. Table name via `$wpdb->prefix . OUTRADAR_TABLE`.
 - **Formatting**: Prettier uses the unmodified `@wordpress/prettier-config`, wired via the `prettier` key in `package.json`. Don't add a custom Prettier config file.
 
+## Changelog
+
+The changelog lives in the `== Changelog ==` section of `readme.txt` (WordPress readme format, configured in `.flatlogrc.json`). Manage it with `npx @nilambar/flatlog`; don't hand-edit it outside that tool.
+
+```bash
+npx @nilambar/flatlog bullet --file readme.txt "Fixed: ..."   # Add an entry to the unreleased block
+npx @nilambar/flatlog release --file readme.txt <version>     # Promote the unreleased block
+npx @nilambar/flatlog validate --file readme.txt              # Validate the changelog
+```
+
+Always pass `--file readme.txt`; without it, flatlog targets a non-existent `CHANGELOG.md`. Validation must pass before declaring a task complete.
+
 ## Quality Gate
 
 Run these commands and verify exit code 0 before declaring a task complete:
