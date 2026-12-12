@@ -1,0 +1,6 @@
+{
+  "titlePattern": "^== Changelog ==$",
+  "versionPattern": "= {{version}} - YYYY-MM-DD =",
+  "bulletSign": "* ",
+  "sectionEndPattern": "^== .+ ==$"
+}

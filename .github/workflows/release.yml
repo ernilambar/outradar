@@ -61,27 +61,8 @@ jobs:
         run: |
           version="${GITHUB_REF_NAME#v}"
 
-          notes="$(
-            awk -v version="$version" '
-              /^== Changelog ==[[:space:]]*$/ { in_changelog = 1; next }
-              in_changelog && /^== / { exit }
-              in_changelog && /^= / {
-                heading = $0
-                sub(/^= /, "", heading)
-                sub(/[[:space:]]*=$/, "", heading)
-                split(heading, fields, /[[:space:]]+/)
-                found = (fields[1] == version)
-                next
-              }
-              in_changelog && found { print }
-            ' readme.txt
-          )"
-
-          while [ -n "$notes" ] && [ -z "${notes%%$'\n'*}" ]; do
-            notes="${notes#*$'\n'}"
-          done
-
-          [ -n "$notes" ] || { echo "no notes for $version" >&2; exit 1; }
+          npx --yes @nilambar/flatlog@3.1.0 validate "$version" --file readme.txt
+          notes="$(npx --yes @nilambar/flatlog@3.1.0 get-release-notes "$version" --file readme.txt)"
 
           # Nearest tag reachable before this one.
           previous="$(git describe --tags --abbrev=0 "${GITHUB_REF_NAME}^" 2>/dev/null)" || previous=""

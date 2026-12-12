@@ -39,13 +39,13 @@ OutRadar hooks into WordPress's HTTP layer and records every outbound request â€
 
 == Changelog ==
 
-= 1.0.2 - 06 Dec 2026 =
-* Tested up to WordPress 7.2
+= 1.0.2 - 2026-12-06 =
+* Changed: Tested up to WordPress 7.2
 
-= 1.0.1 - 07 Jul 2026 =
-* Fixed special characters on export
-* Fixed source file path
-* Fixed uninstall failure
+= 1.0.1 - 2026-07-07 =
+* Fixed: Special characters on export
+* Fixed: Source file path
+* Fixed: Uninstall failure
 
-= 1.0.0 - 30 Jun 2026 =
-* Initial release.
+= 1.0.0 - 2026-06-30 =
+* Initial release
