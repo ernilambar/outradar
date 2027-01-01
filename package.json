@@ -33,7 +33,7 @@
 		"@wordpress/prettier-config": "^5.4.1",
 		"easy-replace-in-files": "^3.0.0",
 		"packtor": "^2.0.0",
-		"postcss": "^8.5.34",
+		"postcss": "^8.5.35",
 		"postcss-nested": "^9.0.1",
 		"postcss-preset-env": "^11.6.3",
 		"prettier": "npm:wp-prettier@3.9.6",
