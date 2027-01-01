@@ -4,13 +4,33 @@ updates:
     directory: '/'
     schedule:
       interval: 'monthly'
+    groups:
+      npm-minor-patch:
+        update-types:
+          - 'minor'
+          - 'patch'
+      npm-major:
+        patterns:
+          - '*'
 
   - package-ecosystem: 'composer'
     directory: '/'
     schedule:
       interval: 'monthly'
+    groups:
+      composer-minor-patch:
+        update-types:
+          - 'minor'
+          - 'patch'
+      composer-major:
+        patterns:
+          - '*'
 
   - package-ecosystem: 'github-actions'
     directory: '/'
     schedule:
       interval: 'monthly'
+    groups:
+      github-actions:
+        patterns:
+          - '*'
