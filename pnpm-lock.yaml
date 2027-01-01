@@ -167,8 +167,8 @@ importers:
   .:
     devDependencies:
       '@wordpress/prettier-config':
-        specifier: ^5.3.0
-        version: 5.3.0(wp-prettier@3.9.6)
+        specifier: ^5.4.1
+        version: 5.4.1(wp-prettier@3.9.6)
       easy-replace-in-files:
         specifier: ^3.0.0
         version: 3.0.0
@@ -694,8 +694,8 @@ packages:
   '@types/normalize-package-data@2.4.4':
     resolution: {integrity: sha512-37i+OaWTh9qeK4LSHPsyRC7NahnGotNuZvjLSgcPzblpHB3rrCJxAOgI5gCdKm7coonsaX1Of0ILiTcnZjbfxA==}
 
-  '@wordpress/prettier-config@5.3.0':
-    resolution: {integrity: sha512-nvc5CbecNYjzuh9fy2eL7phmwBmw3YVsb8tl5yCXw0k2+Uvcz+RKx0RQsGQZOU7OQ/73a/93i6fcKGKUOZFcVw==}
+  '@wordpress/prettier-config@5.4.1':
+    resolution: {integrity: sha512-Mu2mGFA4q7Zdj8a77CbzD7M7rK3uke+tMnOmK26Iyci2+fVsYA5Me3K6HF9E+Gd5B8qJ6QL5Ekf8ef9F10JCyQ==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
       prettier: '>=3'
@@ -2153,7 +2153,7 @@ snapshots:
 
   '@types/normalize-package-data@2.4.4': {}
 
-  '@wordpress/prettier-config@5.3.0(wp-prettier@3.9.6)':
+  '@wordpress/prettier-config@5.4.1(wp-prettier@3.9.6)':
     dependencies:
       prettier: wp-prettier@3.9.6
 
